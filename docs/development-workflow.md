@@ -192,7 +192,10 @@ Do not perform unauthorized Git operations.
 
 The project adopts a permission configuration in
 `.opencode/opencode.jsonc`.
-It is added in a follow-up bounded task and does not replace these rules.
+It does not replace these rules.
+Shared-state Git operations and repository commands use `ask` so the owner can
+approve a specific operation; a `deny` rule could not be overridden by an
+approval prompt.
 
 ## 11. Deployment Boundary
 
@@ -214,17 +217,18 @@ Verified current status:
 - GitHub CI check "Python quality" completed successfully for e2484b6.
 - Main protection was applied and verified; see section 7.
 - PR #1 is recorded as merged in local history as d496bdf.
+- PR #2 is recorded as merged in local history as 62e53bc.
 - cibervicho and jfruvalc were invited; acceptance is unconfirmed.
-- Independent approval for PR #1 is not confirmed.
+- Approval history for the merged PRs is not re-verified in this task.
 
 Current task:
-- Adopt the OpenCode development standards in documentation on
-  `opencode-standards`.
+- Add OpenCode agents, commands, configuration, skills, and glossary on
+  `opencode-assets`.
 - This task does not implement product behavior or deployment.
 
 Pending:
-- Commit, push, CI recheck, and review for this documentation update.
-- Follow-up tasks for OpenCode assets, skills, and PR enforcement.
+- Commit, push, CI recheck, and review for the asset update.
+- Issue templates and PR standards enforcement.
 - No configuration implementation or OCI deployment has occurred.
 
 ## Document Boundary

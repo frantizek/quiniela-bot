@@ -77,6 +77,9 @@ project, adapted to this repository.
 - `fix`, `chore`, and `test` PRs reference an existing issue.
 - Tests use synthetic data and cover changed behavior.
 
+OpenCode agents, commands, skills, and the Mexican Spanish glossary live under
+`.opencode/`.
+
 See CONTRIBUTING.md and docs/development-workflow.md.
 
 ## Tooling

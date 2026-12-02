@@ -111,14 +111,39 @@ The project adopts OpenCode V2 project assets:
 - `.opencode/skills/<id>/SKILL.md` for workflows.
 - `.opencode/glossary/es-MX.md` for Mexican Spanish terminology.
 
-The upstream OpenCode repository is registered as a reference, not copied
-wholesale.
+Current assets:
+
+- Agents: `reviewer` (read-only diff review) and `translator`
+  (Mexican Spanish copy).
+- Commands: `commit`, `check`, `deps`, `issues`, `learn`, `rmslop`,
+  `spellcheck`, and `translate`.
+- Skills: `pull-request`, `unit-tests`, `integration-tests`,
+  `telegram-copy`, `release-gate`, and `opencode-config`.
+- Glossary: `.opencode/glossary/es-MX.md`.
+
+The configuration registers the upstream OpenCode repository as a reference,
+not copied wholesale.
+It pins no model; agents and commands inherit the session model.
 TypeScript, TUI, desktop, plugin, and monorepo-specific rules do not apply.
+
+Permissions deny reads and edits of `.env` files, databases, backups, logs,
+and `data/`.
+External directories require approval.
+Read-only Git inspection, `uv sync --locked`, pytest, and Ruff are allowed.
+Push, merge, PR creation, and repository operations use `ask`, so the owner can
+approve a specific operation. A `deny` rule cannot be overridden by an approval
+prompt.
+
+Not adopted: upstream assets specific to Effect/TypeScript, TUI renderers,
+focus states, RTL layout, Playwright component and e2e suites, and the sample
+skill.
+The upstream root `AGENTS.md` is not injected as project instructions; it stays
+available through the reference.
 
 Configuration changes apply live.
 Use `/reload` only when a full reload is needed.
 
-Assets are added in bounded follow-up tasks.
+Assets are added in bounded tasks.
 Absence of an asset path does not authorize inventing its contents.
 No asset may contain secrets, model credentials, or live data.
 

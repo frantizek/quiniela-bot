@@ -132,11 +132,13 @@ A deadline requires confirmed weekly availability.
 
 ## 10. Workflow and Standards
 
-In progress:
+Completed:
 - Adopt OpenCode development standards in documentation.
 
-Follow-ups:
-- Add OpenCode agents, commands, and configuration.
-- Add skills, glossary, issue templates, and PR standards enforcement.
+In progress:
+- Add OpenCode agents, commands, configuration, skills, and glossary.
+
+Follow-up:
+- Add issue templates and PR standards enforcement.
 
 These are workflow tasks, not product scope changes.

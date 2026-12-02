@@ -182,6 +182,7 @@ The project adopts OpenCode V2 project assets:
 
 Assets are added in bounded tasks.
 Do not assume a path exists until it is committed.
+The current asset set is recorded in docs/tooling.md.
 
 Configuration changes apply live.
 Use `/reload` only when a full reload is needed.
