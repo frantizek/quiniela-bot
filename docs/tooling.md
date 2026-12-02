@@ -1,6 +1,7 @@
 # Development Tooling
 
-Status: Approved baseline; initial local checks passed.
+Status: Approved baseline; initial local checks passed; OpenCode asset
+adoption in progress.
 
 ## 1. Python
 
@@ -100,7 +101,28 @@ They do not verify:
 - Telegram interaction.
 - Deployment or recovery.
 
-## 8. Deployment Direction
+## 8. OpenCode Development Assets
+
+The project adopts OpenCode V2 project assets:
+
+- `.opencode/opencode.jsonc` for permissions, references, and skills.
+- `.opencode/agents/` for subagents.
+- `.opencode/commands/` for reusable prompts.
+- `.opencode/skills/<id>/SKILL.md` for workflows.
+- `.opencode/glossary/es-MX.md` for Mexican Spanish terminology.
+
+The upstream OpenCode repository is registered as a reference, not copied
+wholesale.
+TypeScript, TUI, desktop, plugin, and monorepo-specific rules do not apply.
+
+Configuration changes apply live.
+Use `/reload` only when a full reload is needed.
+
+Assets are added in bounded follow-up tasks.
+Absence of an asset path does not authorize inventing its contents.
+No asset may contain secrets, model credentials, or live data.
+
+## 9. Deployment Direction
 
 Use a separate systemd service on OCI.
 

@@ -89,11 +89,113 @@ Explicit approval is required for:
 Approval for code edits does not authorize these operations.
 Approval for one Git operation does not authorize later operations.
 
+## Branch Names
+
+Use at most three hyphen-separated words.
+Do not use slashes or type prefixes such as `feat/` or `fix/`.
+
+Examples:
+- `opencode-standards`
+- `config-validation`
+- `registration-capacity`
+
+Existing historical branches keep their names.
+Apply this rule to branches created after D-016.
+
+## Commits and PR Titles
+
+Use conventional messages: `type(scope): summary`.
+
+Allowed types:
+- `feat`
+- `fix`
+- `docs`
+- `chore`
+- `refactor`
+- `test`
+
+The scope is optional and must be a single lowercase area name.
+Do not use comma-separated or multi-area scopes.
+Summaries are specific and describe the user-visible reason or effect.
+
+Examples:
+- `docs: adopt project development standards`
+- `fix(config): reject a blank database path`
+- `test(registration): cover concurrent final-slot claims`
+
+## Pull Requests
+
+- Keep one logical change per PR.
+- Split large or independent changes before opening a PR.
+- For `fix`, `chore`, and `test` PRs, reference an existing issue with
+  `Closes #<number>` or `Fixes #<number>`.
+- `feat`, `docs`, and `refactor` PRs are exempt from the linked-issue rule.
+- Use the repository PR template and keep every required heading.
+- Keep descriptions brief. Explain the problem, the change, and the actual
+  verification.
+- Do not paste long AI-generated descriptions.
+- Include a screenshot or short recording for user-visible Telegram changes.
+- Do not push, open, or merge a PR without explicit owner authorization.
+
+## Style Guide
+
+- Prefer simple code over speculative abstractions.
+- Keep logic in one function until reuse or a genuinely complex boundary
+  justifies a helper.
+- Validate unknown values at the boundary that owns them and pass typed
+  values inward.
+- Do not revalidate values already guaranteed by a schema, constructor, or
+  internal type.
+- Avoid `try`/`except` blocks that hide failures or guard trusted code.
+- Prefer early returns over nested conditionals.
+- Add comments for non-obvious constraints and surprising behavior, not for
+  obvious assignments.
+- Keep documentation, identifiers, and developer comments in English.
+- Keep user-facing Telegram text and buttons in Mexican Spanish.
+- Do not add unnecessary emojis, defensive checks, casts, or generated filler.
+- Keep secrets and participant data out of code, tests, logs, and examples.
+
+## Testing
+
+- Use synthetic data only.
+- Never use a real Telegram token, group, participant record, or production
+  database in a test.
+- Do not make network calls or start polling in tests.
+- Test observable behavior, not implementation details.
+- Avoid mocks unless a real external boundary requires one; prefer explicit
+  fakes and injected values.
+- Make time and randomness deterministic.
+- Cover every changed behavior with a test.
+- Use `tmp_path` for filesystem tests and `monkeypatch` for environment
+  variables.
+- Run tests from the repository root.
+
+## OpenCode Assets
+
+The project adopts OpenCode V2 project assets:
+
+- `.opencode/agents/` for subagents.
+- `.opencode/commands/` for reusable prompts.
+- `.opencode/skills/<id>/SKILL.md` for workflows.
+- `.opencode/opencode.jsonc` for permissions, references, and skills.
+- `.opencode/glossary/es-MX.md` for Mexican Spanish terminology.
+
+Assets are added in bounded tasks.
+Do not assume a path exists until it is committed.
+
+Configuration changes apply live.
+Use `/reload` only when a full reload is needed.
+
+Do not put secrets, model credentials, or live data in these files.
+Do not copy upstream OpenCode rules that are specific to TypeScript, TUI,
+desktop, plugins, or its monorepo.
+
 ## Review and Merge
 
 Follow docs/development-workflow.md.
 
 - Inspect the diff and actual check results.
+- Verify the branch name, PR title, linked issue when required, and template.
 - AI-assisted review is not independent human approval.
 - Do not claim branch protection is enforced until verified.
 - Do not bypass protections routinely.

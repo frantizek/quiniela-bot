@@ -129,3 +129,14 @@ A deadline requires confirmed weekly availability.
 - Save progress before changing models or reaching usage limits.
 - When unavailable, continue local tests, review, or documentation.
 - Verify provider-specific retention before sending project context.
+
+## 10. Workflow and Standards
+
+In progress:
+- Adopt OpenCode development standards in documentation.
+
+Follow-ups:
+- Add OpenCode agents, commands, and configuration.
+- Add skills, glossary, issue templates, and PR standards enforcement.
+
+These are workflow tasks, not product scope changes.
