@@ -5,26 +5,27 @@
 The initial documentation and local scaffold are complete.
 The baseline was published to GitHub.
 
-Workflow setup is verified on chore/development-workflow:
-commit e2484b6 was pushed and PR #1 is open, not merged.
-GitHub CI check "Python quality" completed successfully.
-Main protection was applied and verified.
+The workflow baseline is established: CI check "Python quality",
+PR #1, and main protection.
+PR #1 is recorded as merged in local history as d496bdf.
 
-No configuration-validation implementation, Telegram connection,
-or OCI deployment has occurred.
+The project is adopting OpenCode development standards in documentation.
+No configuration-validation implementation, Telegram connection, or OCI
+deployment has occurred.
 
 ## Repository Baseline
 
 - Repository: frantizek/quiniela-bot.
 - Visibility: Public.
 - Default intended branch: main.
-- Published scaffold commit: d70a4d3.
-- Current task branch: chore/development-workflow.
-- Pushed workflow commit: e2484b6.
-- Workflow PR: #1, open and not merged.
+- Baseline commit before this task: d496bdf.
+- Current task branch: opencode-standards.
+- Workflow PR: #1, recorded as merged locally.
+- GitHub re-verification of PR #1 and branch protection: not performed in
+  this task.
 
-The current branch and working state must be verified locally
-before subsequent operations.
+The current branch and working state must be verified locally before
+subsequent operations.
 
 ## Previously Verified Local Results
 
@@ -42,37 +43,40 @@ They do not establish the results of the current branch's checks.
 
 ## Current Task
 
-Record verified workflow setup in documentation.
+Adopt the transferable OpenCode development standards in documentation.
 
-Workflow files were prepared on chore/development-workflow and proposed
-in PR #1:
-- .github/workflows/ci.yml
-- .github/pull_request_template.md
-- docs/development-workflow.md
+Files:
 - Updated AGENTS.md.
+- New CONTRIBUTING.md.
+- Updated docs/decisions.md.
+- Updated docs/backlog.md.
+- Updated docs/development-workflow.md.
+- Updated docs/tooling.md.
 - Updated docs/checkpoint.md.
+- Updated README.md.
+- New quiniela_bot/AGENTS.md.
+- New tests/AGENTS.md.
 
-The initial workflow-file review found no critical contradictions.
-Its requested agent-instruction updates were incorporated.
-Workflow commit e2484b6 was pushed; GitHub CI check "Python quality"
-completed successfully; main protection was applied and verified.
+The task is documentation-only.
+No product code, dependency, lockfile, CI workflow, or deployment
+configuration changes.
 
-This documentation update must be committed, pushed, and CI-rechecked
-before requesting final human review.
+The adopted standards cover branch names, commit and PR titles, focused PRs,
+linked issues, Python style, testing, and OpenCode project assets.
+OpenCode assets and PR enforcement are separate bounded follow-up tasks.
 
 ## GitHub Verification
 
 - Baseline push: Completed.
-- Workflow branch created locally: Completed.
-- Workflow commit e2484b6: Pushed.
-- First workflow PR: #1, open and not merged.
-- GitHub CI check "Python quality": Completed successfully for e2484b6.
-- Main branch protection: Applied and verified.
+- Workflow PR #1: Recorded as merged locally as d496bdf.
+- Main branch protection: Previously applied and verified; not rechecked in
+  this task.
 - Invited reviewers: cibervicho and jfruvalc.
 - Invitation acceptance and independent approval: Not confirmed.
-- CI recheck for this documentation update: Pending.
+- CI recheck for this task: Pending.
+- PR standards automation: Not implemented.
 
-Do not describe PR #1 as merged or independent approval as obtained.
+Do not describe this task as merged or its CI as passed.
 
 ## Next Bounded Actions
 
@@ -80,23 +84,19 @@ Do not describe PR #1 as merged or independent approval as obtained.
 2. Review and commit this update after explicit authorization.
 3. Push the update after explicit authorization.
 4. Recheck GitHub CI after the push.
-5. Request final human review only after the CI recheck.
-6. Confirm invitation acceptance and obtain independent approval.
-7. Merge PR #1 only after explicit owner authorization, required CI,
-   and required approval.
-8. After merge, create feat/config-validation through an approved Git
-   operation.
+5. Open a PR with a conventional title after explicit authorization.
+6. Obtain the required approval.
+7. Merge only after explicit owner authorization and required checks.
+8. Start the OpenCode assets task: agents, commands, and configuration.
+9. Then add skills, glossary, issue templates, and PR standards enforcement.
 
 ## Next Product Implementation
 
-After workflow setup is merged:
-- Create feat/config-validation through an approved Git operation.
+After the standards and asset tasks merge:
+- Continue the approved configuration validation task.
 - Implement the approved configuration contract.
 - Test without real secrets or Telegram connections.
-- Complete the remaining configuration portion of F-03.
-- Proceed to F-04 only after reviewing and merging that task.
-
-No configuration implementation files currently exist.
+- Proceed to the next bounded backlog task only after review and merge.
 
 ## Remaining Decisions
 
@@ -105,12 +105,14 @@ No configuration implementation files currently exist.
 - Retention and deletion.
 - Real-participant acceptance of the correction limitation.
 - Deadline and weekly availability.
-- Invitation acceptance and independent approval for PR #1.
+- Mexican Spanish tone for bot copy (O-008).
+- Whether PR standards automation becomes a required branch-protection check.
 
 ## Unperformed Verification
 
 - Product acceptance tests.
-- CI recheck after this documentation update.
+- CI recheck for this documentation update.
+- OpenCode asset discovery, after those assets exist.
 - Deployment checks.
 - Backup restore.
 - Private-group rehearsal.

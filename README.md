@@ -66,6 +66,19 @@ or implement an approved and tested correction workflow.
 - Documentation, identifiers, and developer comments: English.
 - Actual Telegram messages and buttons: Mexican Spanish.
 
+## Development Standards
+
+Development follows the transferable standards from the upstream OpenCode
+project, adapted to this repository.
+
+- Branches use at most three hyphen-separated words without a type prefix.
+- Commit and PR titles use `type(scope): summary`.
+- Keep one logical change per PR.
+- `fix`, `chore`, and `test` PRs reference an existing issue.
+- Tests use synthetic data and cover changed behavior.
+
+See CONTRIBUTING.md and docs/development-workflow.md.
+
 ## Tooling
 
 - Python 3.12.
@@ -91,6 +104,7 @@ From the repository root:
     uv run --locked pytest -q
     uv run --locked ruff check quiniela_bot tests
     uv run --locked ruff format --check quiniela_bot tests
+    git diff --check
 
 Initial environment creation was performed with:
 
@@ -106,6 +120,7 @@ No bot startup command exists yet.
 ## Documentation
 
 - AGENTS.md
+- CONTRIBUTING.md
 - docs/requirements.md
 - docs/architecture.md
 - docs/decisions.md
@@ -115,6 +130,7 @@ No bot startup command exists yet.
 - docs/risks.md
 - docs/environment.md
 - docs/tooling.md
+- docs/development-workflow.md
 - docs/runbook.md
 - docs/checkpoint.md
 

@@ -1,13 +1,14 @@
 # Development Workflow
 
-Status: Verified workflow baseline; PR #1 remains open.
+Status: Verified workflow baseline; OpenCode standards adoption in progress.
 
-Workflow commit e2484b6 was pushed on chore/development-workflow.
-GitHub CI check "Python quality" completed successfully.
+Workflow commit e2484b6 was pushed on the historical branch
+chore/development-workflow.
+GitHub CI check "Python quality" completed successfully for e2484b6.
 Main protection was applied and verified.
 
-This documentation update must be committed, pushed, and CI-rechecked
-before requesting final human review. PR #1 has not been merged.
+PR #1 is recorded as merged in local history as d496bdf.
+This document does not re-verify GitHub settings or CI for that merge.
 
 ## 1. Purpose
 
@@ -25,11 +26,16 @@ Merging does not deploy to OCI.
 - Do not implement directly on main.
 - Avoid unrelated changes in a single PR.
 
+New branch names use at most three hyphen-separated words.
+Do not use slashes or type prefixes such as `feat/` or `fix/`.
+
 Examples:
-- chore/development-workflow
-- feat/config-validation
-- feat/database-schema
-- fix/registration-capacity
+- opencode-standards
+- config-validation
+- database-schema
+- registration-capacity
+
+Existing branches keep their historical names.
 
 Before creating a new task branch:
 - Finish or preserve current work.
@@ -42,16 +48,17 @@ Do not discard another task's uncommitted changes.
 
 1. Select a bounded backlog task.
 2. Define scope and acceptance tests.
-3. Create the task branch.
-4. Plan the implementation.
-5. Implement and verify locally.
-6. Review the diff.
-7. Commit and push the branch after explicit authorization.
-8. Open a PR targeting main.
-9. Inspect GitHub CI and review findings.
-10. Obtain required approvals.
-11. Merge only after explicit owner authorization.
-12. Update local main and begin the next task.
+3. Create or link the issue required for fix, chore, or test work.
+4. Create the task branch using the branch naming rule.
+5. Plan the implementation.
+6. Implement and verify locally.
+7. Review the diff.
+8. Commit and push the branch after explicit authorization.
+9. Open a PR with a conventional title targeting main.
+10. Inspect GitHub CI and review findings.
+11. Obtain required approvals.
+12. Merge only after explicit owner authorization.
+13. Update local main and begin the next task.
 
 ## 4. Local Quality Gate
 
@@ -62,6 +69,7 @@ Run from the repository root:
 - uv run --locked pytest -q
 - git diff --check
 
+Run all four before committing and record the actual results.
 Tests must cover changed behavior.
 Passing environment smoke tests alone does not verify product features.
 
@@ -91,6 +99,8 @@ Action revisions and tooling upgrades require review.
 ## 6. Review Policy
 
 The author inspects the diff and actual test results.
+The author verifies the branch name, PR title, linked issue when required,
+and template.
 
 An independent reviewer is a different eligible GitHub user.
 The PR author cannot satisfy an independent approving-review requirement.
@@ -122,8 +132,8 @@ Applied and verified on main:
 
 Workflow files alone do not enforce branch protection.
 Do not bypass or routinely override these protections.
-Independent approval is configured as required, but no approval has
-been recorded for PR #1.
+Independent approval is configured as required, but approval for PR #1 is
+not confirmed.
 
 ## 8. Merge Policy
 
@@ -135,10 +145,36 @@ The owner explicitly authorizes merging after:
 - Required CI passes.
 - Blocking findings are resolved.
 - Required human approvals are satisfied.
+- The PR title, linked issue, and template are correct.
 
 Never merge solely because an AI says the change is ready.
 
-## 9. OpenCode Permissions
+## 9. Commit and PR Standards
+
+Commit messages and PR titles use `type(scope): summary`.
+
+Allowed types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`.
+The scope is optional and must be a single lowercase area name.
+Do not use comma-separated or multi-area scopes.
+
+Keep one logical change per PR.
+Split large or independent changes before opening a PR.
+
+`fix`, `chore`, and `test` PRs reference an existing issue with
+`Closes #<number>` or `Fixes #<number>`.
+`feat`, `docs`, and `refactor` PRs are exempt.
+
+Use the repository PR template and keep every required heading.
+Keep descriptions brief. Explain the problem, the change, and the actual
+verification.
+Do not paste long AI-generated descriptions.
+
+PR template replacement and automated PR standards are implemented in a
+separate bounded task.
+Until that task merges, the existing template and CI remain in effect, and
+the linked-issue rule applies to new PRs as a human convention.
+
+## 10. OpenCode Permissions
 
 OpenCode may analyze or edit only the authorized task scope.
 
@@ -154,31 +190,41 @@ Separate explicit approval is required for:
 Do not read secrets or production records.
 Do not perform unauthorized Git operations.
 
-## 10. Deployment Boundary
+The project adopts a permission configuration in
+`.opencode/opencode.jsonc`.
+It is added in a follow-up bounded task and does not replace these rules.
+
+## 11. Deployment Boundary
 
 CI verifies repository changes only.
 It must not contain OCI credentials or deployment steps.
 
 Deployment remains a separately approved operational task.
 
-## 11. Current Setup Status
+## 12. Current Setup Status
 
 Historical setup:
 - Public GitHub repository created.
 - Initial baseline published.
-- Workflow files prepared on chore/development-workflow.
+- Workflow files prepared on the historical chore/development-workflow
+  branch.
 
 Verified current status:
 - Workflow commit e2484b6 was pushed.
-- PR #1 is open and not merged.
-- GitHub CI check "Python quality" completed successfully.
+- GitHub CI check "Python quality" completed successfully for e2484b6.
 - Main protection was applied and verified; see section 7.
+- PR #1 is recorded as merged in local history as d496bdf.
 - cibervicho and jfruvalc were invited; acceptance is unconfirmed.
-- Independent approval is not confirmed.
+- Independent approval for PR #1 is not confirmed.
 
-Pending for this documentation update:
-- Commit, push, and CI recheck are required before requesting final
-  human review.
+Current task:
+- Adopt the OpenCode development standards in documentation on
+  `opencode-standards`.
+- This task does not implement product behavior or deployment.
+
+Pending:
+- Commit, push, CI recheck, and review for this documentation update.
+- Follow-up tasks for OpenCode assets, skills, and PR enforcement.
 - No configuration implementation or OCI deployment has occurred.
 
 ## Document Boundary

@@ -190,6 +190,40 @@ Do not upgrade the existing bot.
 The initial scaffold is unpackaged.
 Verified versions and commands are in docs/tooling.md.
 
+## D-016 — OpenCode Development Standards
+
+Status: Accepted
+
+Adopt the transferable development standards from the upstream OpenCode
+repository (`anomalyco/opencode`, default branch `dev`) and adapt them to
+this project.
+
+Branch names use at most three hyphen-separated words without a type prefix.
+
+Commit messages and PR titles use `type(scope): summary` with the types
+`feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. The scope is optional
+and must be a single area name.
+
+PRs stay focused on one logical change.
+`fix`, `chore`, and `test` PRs reference an existing issue once issue
+templates and the PR standards check are in place.
+`feat`, `docs`, and `refactor` PRs are exempt.
+
+The project uses an upstream-style PR template after the template task merges.
+Project-specific security and merge-readiness checks remain in
+`CONTRIBUTING.md` and `docs/development-workflow.md`.
+
+OpenCode project assets live under `.opencode/` and use V2 naming for agents,
+commands, skills, permissions, and references.
+Upstream rules specific to TypeScript, TUI, desktop, plugins, or its monorepo
+are not adopted.
+
+This decision does not change product behavior, authorization, security, or
+release gates.
+It supersedes conflicting branch-name examples in
+`docs/development-workflow.md` for new branches.
+Automated enforcement is added in a separate bounded task.
+
 ## Open Decisions
 
 | ID | Decision | Required before |
@@ -199,6 +233,7 @@ Verified versions and commands are in docs/tooling.md.
 | O-005 | Retention and deletion | Real-participant use |
 | O-006 | Commands and button layout | Telegram integration |
 | O-007 | Deadline and weekly availability | Delivery commitment |
+| O-008 | Mexican Spanish tone for bot copy (tú or usted) | Telegram integration |
 
 O-001 is resolved by D-015.
 Resolved IDs are not reused.
