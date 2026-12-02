@@ -7,9 +7,11 @@ The baseline was published to GitHub.
 
 The workflow baseline is established: CI check "Python quality",
 PR #1, and main protection.
-PR #1 is recorded as merged in local history as d496bdf.
+PR #1 is recorded as merged locally as d496bdf.
+The development standards were merged as PR #2 in 62e53bc.
 
-The project is adopting OpenCode development standards in documentation.
+The project is adding OpenCode agents, commands, configuration, skills, and the
+Mexican Spanish glossary.
 No configuration-validation implementation, Telegram connection, or OCI
 deployment has occurred.
 
@@ -18,11 +20,10 @@ deployment has occurred.
 - Repository: frantizek/quiniela-bot.
 - Visibility: Public.
 - Default intended branch: main.
-- Baseline commit before this task: d496bdf.
-- Current task branch: opencode-standards.
-- Workflow PR: #1, recorded as merged locally.
-- GitHub re-verification of PR #1 and branch protection: not performed in
-  this task.
+- Baseline commit before this task: 62e53bc.
+- Current task branch: opencode-assets.
+- Merged workflow PRs: #1 and #2.
+- GitHub re-verification of branch protection: not performed in this task.
 
 The current branch and working state must be verified locally before
 subsequent operations.
@@ -43,32 +44,51 @@ They do not establish the results of the current branch's checks.
 
 ## Current Task
 
-Adopt the transferable OpenCode development standards in documentation.
+Add the OpenCode V2 project assets.
 
 Files:
-- Updated AGENTS.md.
-- New CONTRIBUTING.md.
-- Updated docs/decisions.md.
-- Updated docs/backlog.md.
-- Updated docs/development-workflow.md.
-- Updated docs/tooling.md.
-- Updated docs/checkpoint.md.
-- Updated README.md.
-- New quiniela_bot/AGENTS.md.
-- New tests/AGENTS.md.
+- New `.opencode/opencode.jsonc`.
+- New `.opencode/agents/reviewer.md`.
+- New `.opencode/agents/translator.md`.
+- New `.opencode/commands/` with `commit`, `check`, `deps`, `issues`, `learn`,
+  `rmslop`, `spellcheck`, and `translate`.
+- New `.opencode/skills/` with `pull-request`, `unit-tests`,
+  `integration-tests`, `telegram-copy`, `release-gate`, and
+  `opencode-config`.
+- New `.opencode/glossary/es-MX.md`.
+- Updated `AGENTS.md`, `README.md`, `docs/backlog.md`,
+  `docs/development-workflow.md`, `docs/tooling.md`, and
+  `docs/checkpoint.md`.
 
-The task is documentation-only.
+The task is tooling and documentation only.
 No product code, dependency, lockfile, CI workflow, or deployment
 configuration changes.
 
-The adopted standards cover branch names, commit and PR titles, focused PRs,
-linked issues, Python style, testing, and OpenCode project assets.
-OpenCode assets and PR enforcement are separate bounded follow-up tasks.
+The configuration pins no model.
+Permissions deny secrets, live data, backups, and logs, and require approval for
+external directories and shared-state Git operations.
+
+## Local Results for This Task
+
+Run on `opencode-assets` before commit:
+
+- `uv run --locked pytest -q`: 18 passed. This includes the untracked
+  configuration tests, which are not part of this branch.
+- `uv run --locked ruff check quiniela_bot tests`: all checks passed.
+- `uv run --locked ruff format --check quiniela_bot tests`: 6 files already
+  formatted.
+- `git diff --check`: passed.
+- Asset validation: the JSONC parsed with 53 permission rules, and all 16
+  agent, command, and skill files had valid frontmatter.
+
+Agents and skills were discovered live after saving.
+Commands were not separately exercised.
 
 ## GitHub Verification
 
 - Baseline push: Completed.
-- Workflow PR #1: Recorded as merged locally as d496bdf.
+- Workflow PR #1: Merged as d496bdf.
+- Standards PR #2: Merged as 62e53bc.
 - Main branch protection: Previously applied and verified; not rechecked in
   this task.
 - Invited reviewers: cibervicho and jfruvalc.
@@ -80,15 +100,15 @@ Do not describe this task as merged or its CI as passed.
 
 ## Next Bounded Actions
 
-1. Run local checks for this documentation update.
-2. Review and commit this update after explicit authorization.
-3. Push the update after explicit authorization.
+1. Review the diff and the recorded local results.
+2. Commit this change after explicit authorization.
+3. Push the branch after explicit authorization.
 4. Recheck GitHub CI after the push.
 5. Open a PR with a conventional title after explicit authorization.
 6. Obtain the required approval.
 7. Merge only after explicit owner authorization and required checks.
-8. Start the OpenCode assets task: agents, commands, and configuration.
-9. Then add skills, glossary, issue templates, and PR standards enforcement.
+8. Add issue templates and PR standards enforcement.
+9. Continue the approved configuration validation task.
 
 ## Next Product Implementation
 
@@ -111,8 +131,9 @@ After the standards and asset tasks merge:
 ## Unperformed Verification
 
 - Product acceptance tests.
-- CI recheck for this documentation update.
-- OpenCode asset discovery, after those assets exist.
+- GitHub CI for this task.
+- OpenCode command discovery. Agents and skills were discovered live, but
+  commands were not separately exercised.
 - Deployment checks.
 - Backup restore.
 - Private-group rehearsal.
