@@ -134,11 +134,10 @@ A deadline requires confirmed weekly availability.
 
 Completed:
 - Adopt OpenCode development standards in documentation.
-
-In progress:
 - Add OpenCode agents, commands, configuration, skills, and glossary.
-
-Follow-up:
 - Add issue templates and PR standards enforcement.
+
+Remaining:
+- Make `PR standards` a required main-protection check, if the owner approves.
 
 These are workflow tasks, not product scope changes.

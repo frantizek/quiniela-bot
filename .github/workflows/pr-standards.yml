@@ -1,0 +1,66 @@
+name: PR standards
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-standards-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  standards:
+    name: PR standards
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Check branch name, title, and linked issue
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -uo pipefail
+
+          branch_re='^[a-z0-9]+(-[a-z0-9]+){0,2}$'
+          title_re='^(feat|fix|docs|chore|refactor|test)(\([a-z0-9]+\))?: .+'
+
+          failed=0
+
+          if [[ ! "$BRANCH" =~ $branch_re ]]; then
+            echo "::error::Branch '$BRANCH' must use at most three hyphen-separated lowercase words, for example 'pr-standards'."
+            failed=1
+          fi
+
+          if [[ "$TITLE" =~ $title_re ]]; then
+            type="${BASH_REMATCH[1]}"
+          else
+            echo "::error::Title '$TITLE' must use 'type(scope): summary' with type feat, fix, docs, chore, refactor, or test."
+            type=""
+            failed=1
+          fi
+
+          case "$type" in
+            fix|chore|test)
+              if ! grep -Eqi '(closes|fixes) #[0-9]+' <<< "$BODY"; then
+                echo "::error::$type PRs must link an existing issue with 'Closes #<number>' or 'Fixes #<number>' in the PR body."
+                failed=1
+              fi
+              ;;
+          esac
+
+          if [[ "$failed" -ne 0 ]]; then
+            exit 1
+          fi
+
+          echo "Branch name, title, and linked issue checks passed."

@@ -1,0 +1,64 @@
+name: Bug report
+description: Report behavior that should be fixed
+title: "[BUG]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, real tokens, live databases, backups, or
+        participant records. Redact identifiers and payloads before sharing
+        logs or screenshots.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence that shows the problem.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      description: The commit hash or release you are running.
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: e.g., 3.12.10
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and where the bot runs.
+      placeholder: e.g., Windows 11 local, Ubuntu 22.04 on OCI
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted error excerpt
+      description: Paste only the relevant lines with tokens, chat IDs, and participant data removed.
+      render: text
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This is not a request for score calculation, football rules, fixtures, sports APIs, or payments.
+          required: true

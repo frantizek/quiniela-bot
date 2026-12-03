@@ -205,11 +205,11 @@ Commit messages and PR titles use `type(scope): summary` with the types
 and must be a single area name.
 
 PRs stay focused on one logical change.
-`fix`, `chore`, and `test` PRs reference an existing issue once issue
-templates and the PR standards check are in place.
+`fix`, `chore`, and `test` PRs reference an existing issue with
+`Closes #<number>` or `Fixes #<number>`.
 `feat`, `docs`, and `refactor` PRs are exempt.
 
-The project uses an upstream-style PR template after the template task merges.
+The project uses an upstream-style PR template.
 Project-specific security and merge-readiness checks remain in
 `CONTRIBUTING.md` and `docs/development-workflow.md`.
 
@@ -222,7 +222,9 @@ This decision does not change product behavior, authorization, security, or
 release gates.
 It supersedes conflicting branch-name examples in
 `docs/development-workflow.md` for new branches.
-Automated enforcement is added in a separate bounded task.
+The `PR standards` CI check enforces branch names, PR titles, and the
+linked-issue rule for new pull requests.
+Making it a required branch-protection check needs separate owner approval.
 
 ## Open Decisions
 

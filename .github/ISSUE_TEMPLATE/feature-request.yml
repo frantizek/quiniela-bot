@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a change that fits the project scope
+title: "[FEATURE]: "
+body:
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Existing requests
+      options:
+        - label: I checked the open issues and this has not been requested already.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve for a group or an administrator?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should the bot do, and which command or button does it affect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Explain how this fits docs/requirements.md and docs/decisions.md.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: excluded
+    attributes:
+      label: Out of scope
+      options:
+        - label: This does not ask for score calculation, football rules, fixtures, sports APIs, payments, withdrawals, substitutions, a web dashboard, or runtime AI.
+          required: true
