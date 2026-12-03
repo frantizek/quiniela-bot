@@ -114,8 +114,9 @@ For `fix`, `chore`, and `test` PRs, reference an existing issue in the PR body:
 Closes #<number>
 ```
 
-Until the template is updated, include the reference in the PR summary.
 `feat`, `docs`, and `refactor` PRs are exempt from the linked-issue rule.
+The `PR standards` check fails when a `fix`, `chore`, or `test` PR has no linked
+issue.
 
 Use the repository PR template and keep every required heading.
 At minimum, record:
@@ -134,8 +135,14 @@ practical.
 
 ## Issues
 
-Use the repository issue templates when they are available.
-Until then, open a focused issue with the same information.
+Open an issue from `.github/ISSUE_TEMPLATE/`:
+
+- `bug-report.yml` for behavior that should be fixed.
+- `feature-request.yml` for a change that fits the project scope.
+- `task.yml` for a bounded development, tooling, or documentation task.
+
+Blank issues are disabled.
+`fix`, `chore`, and `test` PRs need an existing issue, so open it first.
 
 Do not include secrets, real tokens, live databases, backups, participant
 records, or production logs in an issue.

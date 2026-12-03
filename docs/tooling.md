@@ -1,7 +1,7 @@
 # Development Tooling
 
-Status: Approved baseline; initial local checks passed; OpenCode asset
-adoption in progress.
+Status: Approved baseline; initial local checks passed; OpenCode assets and
+GitHub automation adopted.
 
 ## 1. Python
 
@@ -147,7 +147,29 @@ Assets are added in bounded tasks.
 Absence of an asset path does not authorize inventing its contents.
 No asset may contain secrets, model credentials, or live data.
 
-## 9. Deployment Direction
+## 9. GitHub Automation
+
+Workflows in `.github/workflows/`:
+
+| Workflow | Check name | Scope |
+| --- | --- | --- |
+| `ci.yml` | Python quality | Ruff lint, Ruff formatting, and pytest on Python 3.12 |
+| `pr-standards.yml` | PR standards | Branch name, PR title, and linked issue |
+
+Both run on pull requests targeting main.
+Neither contains deployment steps, secrets, or credentials.
+`pr-standards.yml` uses only shell and the GitHub-provided pull request fields,
+so it adds no third-party action or dependency.
+
+Issue templates live in `.github/ISSUE_TEMPLATE/`:
+`bug-report.yml`, `feature-request.yml`, and `task.yml`.
+Blank issues are disabled.
+The PR template is `.github/pull_request_template.md`.
+
+`PR standards` is not yet a required main-protection check.
+Making it required needs a separate repository-settings approval.
+
+## 10. Deployment Direction
 
 Use a separate systemd service on OCI.
 

@@ -76,6 +76,9 @@ project, adapted to this repository.
 - Keep one logical change per PR.
 - `fix`, `chore`, and `test` PRs reference an existing issue.
 - Tests use synthetic data and cover changed behavior.
+- Issue templates live under `.github/ISSUE_TEMPLATE/`.
+- A `PR standards` CI check enforces branch names, PR titles, and the
+  linked-issue rule.
 
 OpenCode agents, commands, skills, and the Mexican Spanish glossary live under
 `.opencode/`.

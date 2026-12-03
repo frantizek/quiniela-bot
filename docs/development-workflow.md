@@ -1,6 +1,6 @@
 # Development Workflow
 
-Status: Verified workflow baseline; OpenCode standards adoption in progress.
+Status: Verified workflow baseline; standards adopted and enforced in CI.
 
 Workflow commit e2484b6 was pushed on the historical branch
 chore/development-workflow.
@@ -94,6 +94,23 @@ The GitHub CI check "Python quality" completed successfully for workflow
 commit e2484b6. It is now a required main-protection check.
 Future workflow changes require a fresh CI result.
 
+Second workflow file: .github/workflows/pr-standards.yml
+
+It runs on pull requests targeting main and checks:
+- The head branch uses at most three hyphen-separated lowercase words and no
+  slashes.
+- The PR title matches `type(scope): summary` with an allowed type.
+- `fix`, `chore`, and `test` PRs link an issue with `Closes #<number>` or
+  `Fixes #<number>` in the body.
+
+Check name: `PR standards`.
+It uses only shell and the GitHub-provided pull request fields, so it adds no
+third-party action or dependency.
+
+Adding the workflow does not make the check required.
+Making `PR standards` a required main-protection check needs a separate
+repository-settings change and owner approval.
+
 Action revisions and tooling upgrades require review.
 
 ## 6. Review Policy
@@ -165,14 +182,16 @@ Split large or independent changes before opening a PR.
 `feat`, `docs`, and `refactor` PRs are exempt.
 
 Use the repository PR template and keep every required heading.
+The template records the linked issue, the type of change, the problem and the
+change, the verification, any remaining limitation, and the security checklist.
 Keep descriptions brief. Explain the problem, the change, and the actual
 verification.
 Do not paste long AI-generated descriptions.
 
-PR template replacement and automated PR standards are implemented in a
-separate bounded task.
-Until that task merges, the existing template and CI remain in effect, and
-the linked-issue rule applies to new PRs as a human convention.
+Branch names, PR titles, and the linked-issue rule are enforced by the
+`PR standards` check on new pull requests.
+The check is not yet a required main-protection check; see section 5.
+Historical branches keep their names and are not renamed to satisfy it.
 
 ## 10. OpenCode Permissions
 
@@ -218,17 +237,17 @@ Verified current status:
 - Main protection was applied and verified; see section 7.
 - PR #1 is recorded as merged in local history as d496bdf.
 - PR #2 is recorded as merged in local history as 62e53bc.
-- cibervicho and jfruvalc were invited; acceptance is unconfirmed.
-- Approval history for the merged PRs is not re-verified in this task.
+- PR #3 is recorded as merged in local history as e6f65fc.
+- cibervicho and jfruvalc were invited; approval is confirmed for PR #3 only.
+- Approval history for PR #1 and PR #2 is not re-verified in this task.
 
 Current task:
-- Add OpenCode agents, commands, configuration, skills, and glossary on
-  `opencode-assets`.
+- Add issue templates and PR standards enforcement on `pr-standards`.
 - This task does not implement product behavior or deployment.
 
 Pending:
-- Commit, push, CI recheck, and review for the asset update.
-- Issue templates and PR standards enforcement.
+- Commit, push, CI recheck, and review for the PR standards update.
+- Making `PR standards` a required main-protection check.
 - No configuration implementation or OCI deployment has occurred.
 
 ## Document Boundary

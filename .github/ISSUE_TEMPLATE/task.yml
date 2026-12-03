@@ -1,0 +1,35 @@
+name: Bounded task
+description: Track one bounded development, tooling, or documentation task
+title: "[TASK]: "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The single outcome this task delivers.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: The files, behavior, and documentation included.
+    validations:
+      required: true
+
+  - type: textarea
+    id: excluded
+    attributes:
+      label: Out of scope
+      description: What this task explicitly does not change.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance checks
+      description: The commands or observations that prove the task is done.
+    validations:
+      required: true

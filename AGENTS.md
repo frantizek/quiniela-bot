@@ -130,6 +130,8 @@ Examples:
 - For `fix`, `chore`, and `test` PRs, reference an existing issue with
   `Closes #<number>` or `Fixes #<number>`.
 - `feat`, `docs`, and `refactor` PRs are exempt from the linked-issue rule.
+- The `PR standards` CI check enforces branch names, PR titles, and the
+  linked-issue rule for new pull requests.
 - Use the repository PR template and keep every required heading.
 - Keep descriptions brief. Explain the problem, the change, and the actual
   verification.

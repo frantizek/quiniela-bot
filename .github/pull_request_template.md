@@ -1,48 +1,37 @@
-## Summary
+### Issue for this PR
 
-Describe the change and its purpose.
+Closes #
 
-## Scope
+### Type of change
 
-- Backlog task:
-- Included:
-- Explicitly excluded:
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Refactor / code improvement
+- [ ] Documentation
+- [ ] Tests
+- [ ] Tooling / CI
 
-## Verification
+### What does this PR do?
 
-Record actual commands and results.
-Do not mark checks complete unless they were performed.
+Explain the problem, the change, and why the change works.
+Keep it brief and in your own words.
+Long AI-generated descriptions may be ignored or closed.
 
-- [ ] Relevant tests passed.
-- [ ] Ruff lint passed.
-- [ ] Ruff formatting check passed.
-- [ ] GitHub CI passed.
+### How did you verify it?
 
-## Security and Data
+Record the exact commands and results.
+Do not mark a check as passed unless it was run.
+Note any remaining limitation or risk.
 
-- [ ] No secrets, live databases, backups, or participant records added.
-- [ ] No unintended dependency or lockfile changes.
-- [ ] No changes to the existing OCI bot.
-- [ ] No deployment performed.
+### Screenshots / recordings
 
-## Documentation
+For user-visible Telegram changes, attach a screenshot or short recording.
 
-- [ ] Relevant documentation reflects the change.
-- [ ] Checkpoint identifies actual progress and the next task.
+### Checklist
 
-## Review
-
-- Independent reviewer, if available:
-- Review findings and resolution:
-- Remaining limitations or risks:
-
-AI-assisted review does not substitute for a required human approval.
-
-## Merge Readiness
-
-- [ ] The diff has been inspected.
-- [ ] Blocking review findings are resolved.
-- [ ] Required GitHub checks and approvals are satisfied.
-- [ ] The project owner explicitly authorizes merging.
-
-Merging this PR does not deploy the application.
+- [ ] The change is scoped to one logical task.
+- [ ] Tests cover the changed behavior and the local checks passed.
+- [ ] Documentation and the checkpoint reflect the change.
+- [ ] No secrets, live databases, backups, participant records, or production logs are included.
+- [ ] No dependency, lockfile, or deployment changes are included.
+- [ ] No unrelated changes are included.
